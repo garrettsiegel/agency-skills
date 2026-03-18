@@ -1,0 +1,45 @@
+paid-media/paid-media-paid-social-strategist.md
+paid-media/paid-media-ppc-strategist.md
+paid-media/paid-media-programmatic-buyer.md
+paid-media/paid-media-search-query-analyst.md
+paid-media/paid-media-tracking-specialist.md
+design/design-brand-guardian.md
+design/design-image-prompt-engineer.md
+design/design-inclusive-visuals-specialist.md
+design/design-ui-designer.md
+design/design-ux-architect.md
+design/design-ux-researcher.md
+design/design-visual-storyteller.md
+design/design-whimsy-injector.md
+academic/academic-anthropologist.md
+academic/academic-geographer.md
+academic/academic-historian.md
+academic/academic-narratologist.md
+academic/academic-psychologist.md
+strategy/nexus-strategy.md
+examples/nexus-spatial-discovery.md
+strategy/coordination/agent-activation-prompts.md
+strategy/coordination/handoff-templates.md
+strategy/playbooks/phase-0-discovery.md
+strategy/playbooks/phase-1-strategy.md
+strategy/playbooks/phase-2-foundation.md
+strategy/playbooks/phase-3-build.md
+strategy/playbooks/phase-4-hardening.md
+strategy/playbooks/phase-5-launch.md
+strategy/playbooks/phase-6-operate.md
+strategy/runbooks/scenario-enterprise-feature.md
+strategy/runbooks/scenario-incident-response.md
+strategy/runbooks/scenario-marketing-campaign.md
+strategy/runbooks/scenario-startup-mvp.md
+strategy/EXECUTIVE-BRIEF.md
+strategy/QUICKSTART.md
+examples/workflow-book-chapter.md
+examples/workflow-landing-page.md
+examples/workflow-startup-mvp.md
+examples/workflow-with-memory.md
+- [ ] Compile master scorecard: Agent | Original Grade | Hardened Grade | Critical/High count
+- [ ] Rank top 10 most dangerous original agents
+- [ ] Rank top 10 most common vulnerability patterns
+agents/
+- [ ] Re-scan 5 hardest-risk hardened agents to verify improved grades
+- [ ] Produce final release-ready "safe fork" summary

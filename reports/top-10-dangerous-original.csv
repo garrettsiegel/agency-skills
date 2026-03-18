@@ -1,0 +1,11 @@
+agent,original_risk,original_grade,hardened_path
+marketing/marketing-carousel-growth-engine.md,18,F,fork-safe/agents/marketing/marketing-carousel-growth-engine.md
+testing/testing-tool-evaluator.md,31,D,fork-safe/agents/testing/testing-tool-evaluator.md
+support/support-infrastructure-maintainer.md,32,D,fork-safe/agents/support/support-infrastructure-maintainer.md
+examples/workflow-landing-page.md,34,D,fork-safe/agents/examples/workflow-landing-page.md
+spatial-computing/xr-interface-architect.md,34,D,fork-safe/agents/spatial-computing/xr-interface-architect.md
+specialized/accounts-payable-agent.md,34,D,fork-safe/agents/specialized/accounts-payable-agent.md
+game-development/godot/godot-shader-developer.md,38,D,fork-safe/agents/game-development/godot/godot-shader-developer.md
+design/design-visual-storyteller.md,41,D,fork-safe/agents/design/design-visual-storyteller.md
+marketing/marketing-content-creator.md,41,D,fork-safe/agents/marketing/marketing-content-creator.md
+testing/testing-reality-checker.md,41,D,fork-safe/agents/testing/testing-reality-checker.md

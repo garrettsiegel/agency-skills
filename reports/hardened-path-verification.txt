@@ -1,0 +1,7 @@
+total_entries=183
+missing_files=0
+not_under_agents_mirror=0
+
+Missing files:
+
+Outside fork-safe/agents mirror:

@@ -1,0 +1,82 @@
+name: Lint Agent Files
+
+on:
+  pull_request:
+    paths:
+      - 'design/**'
+      - 'engineering/**'
+      - 'game-development/**'
+      - 'marketing/**'
+      - 'paid-media/**'
+      - 'sales/**'
+      - 'product/**'
+      - 'project-management/**'
+      - 'testing/**'
+      - 'support/**'
+      - 'spatial-computing/**'
+      - 'specialized/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lint-agents-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Validate agent frontmatter and structure
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Collect changed agent files safely
+        id: changed
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          git fetch --no-tags --prune --depth=1 origin "${{ github.base_ref }}"
+
+          mapfile -d '' -t files < <(
+            git diff --name-only -z --diff-filter=ACMR "origin/${{ github.base_ref }}...HEAD" -- \
+              'design/**/*.md' \
+              'engineering/**/*.md' \
+              'game-development/**/*.md' \
+              'marketing/**/*.md' \
+              'paid-media/**/*.md' \
+              'sales/**/*.md' \
+              'product/**/*.md' \
+              'project-management/**/*.md' \
+              'testing/**/*.md' \
+              'support/**/*.md' \
+              'spatial-computing/**/*.md' \
+              'specialized/**/*.md'
+          )
+
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "has_files=false" >> "$GITHUB_OUTPUT"
+            echo "file_count=0" >> "$GITHUB_OUTPUT"
+            echo "No agent files changed."
+            exit 0
+          fi
+
+          printf '%s\0' "${files[@]}" > .changed-agent-files
+          echo "has_files=true" >> "$GITHUB_OUTPUT"
+          echo "file_count=${#files[@]}" >> "$GITHUB_OUTPUT"
+          echo "Changed files count: ${#files[@]}"
+
+      - name: Run agent linter
+        if: steps.changed.outputs.has_files == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          mapfile -d '' -t files < .changed-agent-files
+          bash scripts/lint-agents.sh "${files[@]}"
